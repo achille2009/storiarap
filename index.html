@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<!-- Rende il sito leggibile e proporzionato anche sugli schermi degli smartphone -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Titolo che appare nella scheda del browser -->
+<title>La Storia del Rap - Dal Bronx al Mondo</title>
+<!-- Favicon: una piccola icona a forma di microfono nella scheda del browser -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22> 🎤 </text></svg>">
+
+
+<!-- Collegamento a Google Fonts per usare 2 font professionali (Oswald per i titoli, Inter per i testi) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@700&display=swap" rel="stylesheet">
+
+
+<style>
+/* --- STILE GENERALE E COLORI --- */
+/* Definiamo la palette di colori: Nero, Grigio Scuro, Oro e Bianco */
+:root {
+--sfondo: #121212;
+--sfondo-card: #1e1e1e;
+--testo: #f0f0f0;
+--accento: #f5b041; /* Oro/Giallo caldo */
+--accento-scuro: #d68910;
+}
+
+
+/* Impostazioni di base per tutta la pagina */
+body {
+margin: 0;
+padding: 0;
+font-family: 'Inter', sans-serif;
+font-size: 16px; /* Dimensione minima richiesta per buona leggibilità */
+line-height: 1.6;
+background-color: var(--sfondo);
+color: var(--testo);
+}
+
+
+/* Stile per tutti i titoli principali */
+h1, h2, h3 {
+font-family: 'Oswald', sans-serif;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-top: 0;
+}
+
+
+/* --- BARRA DI NAVIGAZIONE --- */
+nav {
+background-color: #000000;
+padding: 15px 20px;
+position: sticky; /* Resta fissa in alto mentre scorri */
+top: 0;
+z-index: 100;
+border-bottom: 2px solid var(--accento);
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+}
+
+
+.logo {
+font-family: 'Oswald', sans-serif;
+font-size: 1.5rem;
+color: var(--accento);
+text-decoration: none;
+font-weight: bold;
+}
+
+
+.menu a {
+color: var(--testo);
+text-decoration: none;
+margin-left: 20px;
+font-weight: 600;
+transition: color 0.3s ease; /* Animazione fluida al passaggio del mouse */
+}
+
+
+/* Effetto hover sui link del menu */
+.menu a:hover {
+color: var(--accento);
+}
+
+
+/* --- INTESTAZIONE (HERO) --- */
+header {
+text-align: center;
+padding: 80px 20px;
+background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), #222;
+border-bottom: 1px solid #333;
+}
+
+
+header h1 {
+font-size: 3rem;
+color: var(--accento);
+margin-bottom: 15px;
+}
+
+
+header p {
+max-width: 600px;
+margin: 0 auto 30px auto;
+font-size: 1.1rem;
+color: #cccccc;
+}
+
+
+/* Bottone principale */
+.btn {
+display: inline-block;
+background-color: var(--accento);
+color: #000000;
+padding: 12px 28px;
+text-decoration: none;
+font-weight: bold;
+border-radius: 5px;
+transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+
+/* Effetto hover sul bottone */
+.btn:hover {
+background-color: var(--accento-scuro);
+transform: translateY(-2px); /* Leggero sollevamento */
+}
+
+
+/* --- CONTENITORE PRINCIPALE E SEZIONI --- */
+main {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+
+
+section {
+margin-bottom: 60px;
+}
+
+
+section h2 {
+font-size: 2rem;
+color: var(--accento);
+border-left: 5px solid var(--accento);
+padding-left: 15px;
+margin-bottom: 25px;
+}
+
+
+/* --- SCHEDE (CARDS) PER LE EPOCHE STORICHE --- */
+.griglia-epoche {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 20px;
+}
+
+
+.card {
+background-color: var(--sfondo-card);
+padding: 25px;
+border-radius: 8px;
+border: 1px solid #333;
+transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+
+.card:hover {
+transform: translateY(-5px);
+border-color: var(--accento);
+}
+
+
+.card h3 {
+color: var(--accento);
+font-size: 1.4rem;
+margin-bottom: 10px;
+}
+
+
+/* --- SEZIONE CURIOSITÀ / ELEMENTI --- */
+.lista-elementi {
+list-style: none;
+padding: 0;
+}
+
+
+.lista-elementi li {
+background-color: var(--sfondo-card);
+margin-bottom: 15px;
+padding: 15px 20px;
+border-radius: 6px;
+border-left: 4px solid var(--accento);
+}
+
+
+/* --- PIÈ DI PAGINA (FOOTER) --- */
+footer {
+background-color: #000000;
+text-align: center;
+padding: 30px 20px;
+border-top: 1px solid #333;
+font-size: 0.9rem;
+color: #888888;
+}
+
+
+/* --- ADATTAMENTO PER SMARTPHONE --- */
+@media (max-width: 600px) {
+header h1 {
+font-size: 2.2rem;
+}
+nav {
+flex-direction: column;
+gap: 10px;
+}
+.menu a {
+margin: 0 10px;
+}
+}
+</style>
+</head>
+<body>
+
+
+<!-- MENU DI NAVIGAZIONE -->
+<nav>
+<a href="#" class="logo">HIP-HOP & RAP</a>
+<div class="menu">
+<a href="#origini">Origini</a>
+<a href="#epoche">Le Epoche</a>
+<a href="#elementi">I 4 Elementi</a>
+</div>
+</nav>
+
+
+<!-- INTESTAZIONE PRINCIPALE -->
+<header>
+<h1>La Storia del Rap</h1>
+<p>Dalle feste di quartiere nel Bronx degli anni '70 fino a diventare il genere musicale più ascoltato al mondo.</p>
+<a href="#origini" class="btn">Scopri la storia</a>
+</header>
+
+
+<!-- CONTENUTO DEL SITO -->
+<main>
+
+
+<!-- SEZIONE 1: LE ORIGINI -->
+<section id="origini">
+<h2>1. Le Origini (Anni '70)</h2>
+<p>
+Il rap nasce a New York, nel quartiere del <strong>Bronx</strong>, all'inizio degli anni Settanta. 
+Tutto inizia durante i <em>block party</em> (feste di strada), dove DJ come <strong>Kool Herc</strong> 
+iniziarono a isolare e prolungare la parte strumentale e ritmica dei dischi funk e soul (chiamata <em>break</em>) 
+usando due giradischi.
+</p>
+<p>
+Mentre il DJ suonava la base, gli <strong>MC</strong> (<em>Master of Ceremonies</em>) prendevano il microfono 
+per animare la folla con rime improvvisate, raccontando la vita quotidiana del quartiere e lanciando messaggi sociali.
+</p>
+</section>
+
+
+<!-- SEZIONE 2: L'EVOLUZIONE NEL TEMPO -->
+<section id="epoche">
+<h2>2. Le Epoche Principali</h2>
+<div class="griglia-epoche">
+<div class="card">
+<h3>Old School (1979 - 1986)</h3>
+<p>Il rap esce dalle strade ed entra in studio. Escono i primi successi commerciali come <em>"Rapper's Delight"</em> della Sugarhill Gang e nascono gruppi leggendari come i Run-D.M.C.</p>
+</div>
+<div class="card">
+<h3>Golden Age (1987 - 1996)</h3>
+<p>L'età dell'oro del genere: i testi diventano più complessi e impegnati (Public Enemy, Nas) e nasce la rivalità tra East Coast (Notorious B.I.G.) e West Coast (2Pac, Dr. Dre).</p>
+</div>
+<div class="card">
+<h3>Era Moderna e Trap (2000 - Oggi)</h3>
+<p>Il rap diventa pop globale con artisti come Eminem, Kanye West e Kendrick Lamar. Dagli anni 2010 esplode la <strong>Trap</strong>, caratterizzata da basi elettroniche e uso dell'Auto-Tune.</p>
+</div>
+</div>
+</section>
+
+
+<!-- SEZIONE 3: CURIOSITÀ / CULTURA -->
+<section id="elementi">
+<h2>3. I 4 Elementi dell'Hip-Hop</h2>
+<p>Il rap è la voce musicale di una cultura più ampia nata negli stessi anni, composta da quattro discipline fondamentali:</p>
+<ul class="lista-elementi">
+<li><strong>MCing (Rap):</strong> L'arte di scrivere e cantare rime a tempo sulla musica.</li>
+<li><strong>DJing:</strong> L'arte di mixare dischi, creare basi e fare <em>scratching</em>.</li>
+<li><strong>Breaking (Breakdance):</strong> La danza acrobatica nata per ballare sui ritmi spezzati dei DJ.</li>
+<li><strong>Writing (Graffiti):</strong> L'arte visiva espressa sui muri e sui vagoni della metropolitana di New York.</li>
+</ul>
+</section>
+
+
+</main>
+
+
+<!-- PIÈ DI PAGINA -->
+<footer>
+<p>Progetto scolastico realizzato per il compito di informatica - 2026</p>
+<p>Nessun dato personale raccolto. Fonti storiche: enciclopedia musicale e storia della cultura Hip-Hop.</p>
+</footer>
+<p>Fonti immagini: Public Enemy (Wikipedia) | Lil Wayne (Wikipedia).</p>
+
+</body>
+</html>
